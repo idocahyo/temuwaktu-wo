@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Temuwaktu, prototipe workspace operasional wedding organizer.">
+  <title>Temuwaktu — Workspace Wedding Organizer</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --paper:#f6f7fa;--surface:#fff;--ink:#171c2d;--soft:#606979;--line:#e2e5ec;
+  --blue:#344fda;--wash:#edf1ff;--red:#983033;
+  --sans:'DM Sans','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scrollbar-color:#b1b8c5 var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:none;padding:0;border:0;font-weight:600;transition:background .16s,color .16s}
+button:disabled{opacity:.55;cursor:default}
+button,select,input{touch-action:manipulation}
+button:focus-visible,:focus-visible{outline:3px solid #738aef;outline-offset:2px}
+main:focus{outline:none}
+::selection{background:#dce2ff}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{font-weight:650;letter-spacing:-.035em;line-height:1.2}
+h1{font-size:clamp(1.8rem,2.6vw,2.3rem)}
+h2{font-size:1.3rem}
+h3{font-size:1rem}
+ul{list-style:none;padding:0}
+svg{display:block;flex-shrink:0}
+.muted,.small{color:var(--soft)}
+.small{font-size:.83rem}
+.amount,time,.mono{font-variant-numeric:tabular-nums}
+.amount{text-align:right;white-space:nowrap}
+.skip{position:fixed;clip-path:inset(50%);top:5px;z-index:10;padding:12px;background:white}
+.skip:focus{clip-path:none}
+.actions,.inline,.user-tools,.heading,.panel-head,.toolbar,.editor-head,.editor-foot,.tabs,.mast-inner,.nav,.cover-top,.party,.flows{display:flex;align-items:center;gap:10px}
+.actions,.inline,.toolbar,.heading,.panel-head{flex-wrap:wrap}
+.mast{background:white;border-bottom:1px solid var(--line)}
+.mast-inner,.main{max-width:1328px;margin:auto;padding-inline:clamp(20px,4.8vw,68px)}
+.mast-inner{height:76px;justify-content:space-between}
+.brand{gap:9px;letter-spacing:-.04em;font-size:1.44rem;font-weight:750}
+.brand svg{color:var(--blue)}
+.nav{align-self:stretch;gap:clamp(15px,2.1vw,34px)}
+.nav-button{position:relative;align-self:stretch;font-size:.93rem;color:var(--soft);font-weight:550}
+.nav-button svg,.more{display:none}
+.nav-button[aria-current],.nav-button:hover{color:var(--blue)}
+.nav-button[aria-current]:after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--blue);left:0;right:0}
+.icon-button,.circle{border-radius:50%;width:41px;height:41px}
+.icon-button:hover{background:var(--paper)}
+.demo{font-size:.81rem;background:var(--wash);color:#344cb9;border-radius:6px;padding:5px 9px}
+.bell{position:relative}
+.bell:after{content:"";position:absolute;top:8px;right:10px;width:6px;height:6px;border:1px solid white;border-radius:50%;background:var(--blue)}
+.main{padding-block:34px 68px}
+.heading,.panel-head,.toolbar,.cover-top,.editor-head{justify-content:space-between}
+.heading{margin-bottom:24px;gap:14px}
+.heading p{margin-top:6px;font-size:.95rem}
+.button,.link-button,.quick-option{font-size:.91rem;white-space:nowrap}
+.button{background:#fff;border:1px solid #d9dde5;padding:10px 17px;min-height:43px;border-radius:9px}
+.button:hover{background:#f4f6fb;border-color:#bec5d2}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover{background:#243bb5;border-color:#243bb5}
+.link-button{color:var(--blue);padding:9px 0}
+.text-button{text-align:left;justify-content:flex-start;font-weight:inherit;line-height:1.3}
+.text-button:hover,.link-button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.home-grid,.split{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(385px,1fr);gap:24px}
+.cover,.panel{min-width:0;background:#fff;border-radius:18px}
+.panel{border:1px solid var(--line)}
+.cover{min-height:354px;position:relative;isolation:isolate;overflow:hidden;background:#303947;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px 28px}
+.cover img,.cover:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.cover:after{content:"";background:linear-gradient(0deg,rgba(10,15,25,.84),rgba(10,15,25,.36) 41%,transparent 85%);z-index:-1}
+.cover-top>span{display:inline-flex;align-items:center;gap:7px;font-size:.87rem;font-weight:600;background:#fff;color:var(--ink);border-radius:30px;padding:8px 14px}
+.cover .actions{gap:7px}
+.circle{width:37px;height:37px;border:1px solid #ffffff80;background:#151a2566}
+.circle:hover{background:#151a25b0}
+.couple h2{font:400 clamp(3rem,4.4vw,4.2rem)/1.12 'Instrument Serif',Georgia,serif;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.venue{display:flex;flex-wrap:wrap;gap:5px 12px;margin:6px 0 22px;font-size:.95rem;font-weight:450}
+.venue span{display:flex;align-items:center;gap:12px}
+.venue span:before{content:"";height:4px;width:4px;border-radius:50%;background:currentColor}
+.light{color:var(--ink);border-color:white;min-height:40px;padding:9px 17px}
+.panel-head{padding:21px 24px}
+.panel-body{padding:2px 24px 24px}
+.panel-foot{display:flex;justify-content:center;padding:7px 20px;border-top:1px solid var(--line)}
+.agenda-panel .panel-head{padding-block:14px 10px}
+.agenda-panel .icon-button{background:var(--paper);width:35px;height:35px}
+.agenda-panel .icon-button:hover{background:var(--wash);color:var(--blue)}
+.week{margin:0 20px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{position:relative;display:grid;gap:0;padding:7px 3px 12px;min-width:0;border-radius:10px}
+.day span{font-size:.8rem;color:var(--soft);font-weight:450}
+.day b{font-size:1.05rem;font-weight:650}
+.day:hover{background:var(--wash)}
+.day[aria-pressed=true]{background:var(--blue);color:white}
+.day[aria-pressed=true] span{color:white}
+.scheduled:after{position:absolute;left:calc(50% - 2px);bottom:7px;content:"";width:4px;height:4px;background:var(--blue);border-radius:50%}
+.scheduled[aria-pressed=true]:after{background:white}
+.agenda{margin:13px 24px 6px;max-height:242px;overflow:auto}
+.agenda li{display:grid;grid-template-columns:53px minmax(0,1fr) 22px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0}
+.agenda time{font-weight:550;font-size:.91rem;color:#485263}
+.task-check{width:19px;height:19px;margin:0;accent-color:var(--blue);cursor:pointer;flex:none}
+.task-name,.party strong{font-weight:650;font-size:.96rem;letter-spacing:-.013em}
+.task-done .task-name{text-decoration:line-through;color:var(--soft)}
+.task-name+.small,.party .small{margin-top:3px}
+.due-panel{margin-top:24px}
+.flows{background:var(--paper);padding:4px;border-radius:9px;gap:2px}
+.flow{font-size:.86rem;min-height:30px;padding:6px 15px;color:var(--soft);border-radius:6px}
+.flow[aria-pressed=true]{background:white;box-shadow:0 1px 4px #222b4420;color:var(--ink)}
+.dues li{display:grid;align-items:center;grid-template-columns:minmax(160px,1.6fr) 1fr 1fr 1fr 1.2fr;gap:15px;padding:14px 24px;border-top:1px solid var(--line);font-size:.94rem}
+.party{gap:13px}
+.type-icon{display:grid;place-items:center;width:41px;height:41px;border-radius:12px;background:#e8edff;color:#304bc8;flex-shrink:0}
+.type-icon.out{background:#fbeee4;color:#975119}
+.direction,.dues time{color:#515a69;font-size:.9rem}
+.mini{justify-self:end;padding:8px 14px;font-size:.87rem;min-height:38px}
+.split{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.content-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.summary-strip{background:white;border:1px solid var(--line);border-radius:15px;display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0}
+.summary-cell{display:grid;gap:3px;padding:0 20px;align-content:start}
+.summary-cell+.summary-cell{border-left:1px solid var(--line)}
+.summary-cell strong{font-size:clamp(1.2rem,2vw,1.65rem);font-weight:650;letter-spacing:-.03em}
+.summary-cell span,.summary-cell small{color:var(--soft);font-size:.875rem}
+.summary-cell small{font-size:.8rem}
+.search,.filter,.field input,.field select,.field textarea{border:1px solid #cfd5e0;background:white;border-radius:9px;min-height:43px;padding:10px 13px;max-width:100%}
+.search,.filter{font-size:.91rem}
+.search{display:flex;align-items:center;gap:9px;color:var(--soft)}
+.search input{padding:0;border:0;outline:none;color:var(--ink);min-width:0;background:none;width:100%}
+.search:focus-within{outline:2px solid var(--blue)}
+input::placeholder{color:var(--soft)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#535867 50%),linear-gradient(135deg,#535867 50%,transparent 50%)!important;background-position:calc(100% - 17px) center,calc(100% - 12px) center!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:34px!important}
+.table-scroll{overflow:auto;border-radius:0 0 18px 18px}
+table{border-collapse:collapse;text-align:left;font-size:.92rem;width:100%}
+caption{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+th,td{padding:14px 17px;border-top:1px solid var(--line);vertical-align:middle;text-wrap:pretty}
+td:first-child,th:first-child{padding-left:24px}
+td:last-child,th:last-child{padding-right:24px}
+th{background:#f9fafe;font-size:.84rem;font-weight:550;color:#545e6e;white-space:nowrap}
+td:has(.amount),th:has(+th){font-variant-numeric:tabular-nums}
+td .text-button{font-weight:650;color:#243fba}
+td .small{margin-top:4px}
+tbody tr:hover{background:#fafbff}
+.tag{display:inline-flex;background:#eef0f5;font-weight:550;font-size:.82rem;color:#4a5365;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.good{background:#e3f5ed;color:#146443}
+.warn{background:#fff1d8;color:#885010}
+.bad,.error{background:#ffe7e8;color:#9a2536}
+.accent{background:var(--wash);color:#344abc}
+.tabs{border-bottom:1px solid #d7dce7;gap:22px;overflow:auto}
+.tab{padding:10px 0;border-bottom:3px solid transparent;color:var(--soft);white-space:nowrap;font-size:.94rem}
+.tab[aria-current=true]{color:var(--blue);border-color:var(--blue)}
+.detail-grid,.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.detail-grid dt{color:var(--soft);font-size:.86rem}
+.detail-grid dd{margin-top:3px;font-weight:600;overflow-wrap:anywhere}
+.note{margin-top:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.clean-list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 0}
+.clean-list .inline{flex-wrap:nowrap}
+.clean-list li+li{border-top:1px solid var(--line)}
+.bar-track{background:#e2e6f1;height:6px;border-radius:6px;overflow:hidden}
+.bar-fill{display:block;background:var(--blue);height:100%}
+.empty{padding:24px 15px;color:var(--soft);text-align:center}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekday,.cal-day{border-top:1px solid var(--line);padding:10px}
+.weekday{font-size:.87rem;text-align:center;background:#f6f7fb}
+.cal-day{min-height:93px;border-right:1px solid var(--line)}
+.cal-day:nth-child(7n){border-right:0}
+.is-today>span{display:grid;place-items:center;width:28px;height:28px;background:var(--blue);color:white;border-radius:50%}
+.cal-event{display:block;text-align:left;width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;background:var(--wash);color:var(--blue);margin-top:5px;border-radius:5px;padding:5px;font-size:.8rem}
+.calendar-title{min-width:125px;text-align:center;font-weight:600}
+.editor{margin:0 0 0 auto;width:min(100%,530px);max-width:100vw;height:100%;max-height:100dvh;padding:0;border:0;background:white;color:var(--ink)}
+.editor[open],.editor form{display:flex;flex-direction:column}
+.editor[open]{animation:slide .2s cubic-bezier(.22,1,.36,1)}
+@keyframes slide{from{transform:translateX(26px);opacity:.65}to{transform:translateX(0);opacity:1}}
+.editor::backdrop{background:#10172c64}
+.editor form{min-height:0;flex:1}
+.editor-head,.editor-foot{padding:15px 24px;border-bottom:1px solid var(--line)}
+.editor-foot{border-bottom:none;border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.editor-body{padding:23px 24px;overflow:auto;flex:1}
+.field{display:grid;align-content:start;gap:6px;min-width:0;font-size:.9rem;font-weight:600}
+.field input,.field select,.field textarea{min-width:0;width:100%;font-size:1rem;font-weight:400;caret-color:var(--blue)}
+.field textarea{min-height:100px;resize:vertical}
+.wide,.field:has([name=booking]),.field:has(.money-preview){grid-column:1/-1}
+.error,.pay-intro{padding:12px 14px;border-radius:9px;margin:12px 0;font-size:.94rem}
+.pay-intro{background:var(--wash);margin:0 0 20px}
+.money-preview{color:var(--blue);font-weight:500}
+.options{padding-block:10px}
+.quick-option{width:100%;justify-content:flex-start;gap:16px;padding:17px 5px;font-size:1rem}
+.quick-option+.quick-option{border-top:1px solid var(--line)}
+.quick-option svg,.quick-option:hover{color:var(--blue)}
+.toast{background:#1c2437;color:white;padding:13px 20px;max-width:calc(100% - 32px);border-radius:10px;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:8;font-size:.9rem}
+:where(.cover,.editor,.panel,.summary-strip,.heading,.text-button){overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .mast-inner,.main{padding-inline:26px}
+  .nav{gap:18px}
+  .nav-button{font-size:.87rem}
+  .dues li{grid-template-columns:1.6fr 1fr 1fr 1.1fr auto;gap:10px}
+  .home-grid{gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr)}
+  .agenda{margin-inline:18px}
+  .venue{display:grid}
+  .venue span:before{display:none}
+}
+@media(max-width:900px){
+  .mast-inner{height:62px}
+  .brand{font-size:1.3rem}
+  .brand svg{width:29px}
+  .nav{gap:13px}
+  .nav-button{font-size:.83rem}
+  .nav-button.n-stock,.nav-button.n-calendar{display:none}
+  .more{display:flex}
+  .dues li{grid-template-columns:1.5fr 1fr 1fr auto}
+  .direction{display:none}
+  .cover{padding:19px}
+  .summary-cell{padding-inline:12px}
+}
+@media(max-width:760px){
+  .main,.mast-inner{padding-inline:17px}
+  .main{padding-block:22px calc(92px + env(safe-area-inset-bottom))}
+  .nav{position:fixed;inset:auto 0 0;z-index:4;background:white;border-top:1px solid var(--line);gap:0;justify-content:space-evenly;padding-bottom:env(safe-area-inset-bottom)}
+  .nav-button{flex:1;flex-direction:column;gap:4px;min-height:65px;font-size:.76rem;letter-spacing:-.01em}
+  .nav-button svg{display:block;width:21px;height:21px}
+  .nav-button[aria-current]:after{display:none}
+  .n-events{display:none}
+  .user-tools{gap:5px}
+  .heading{gap:10px;margin-bottom:18px}
+  .heading h1{font-size:1.65rem}
+  .heading p{font-size:.87rem;margin-top:4px}
+  .button{font-size:.88rem;padding:10px 13px;min-height:42px}
+  .home-grid,.split{grid-template-columns:minmax(0,1fr);gap:16px}
+  .cover{min-height:268px}
+  .couple h2{font-size:3.1rem}
+  .venue{font-size:.89rem;margin:5px 0 16px;gap:1px}
+  .cover-top>span{font-size:.81rem;padding:7px 11px}
+  .panel,.cover{border-radius:14px}
+  .panel-head{padding:16px;gap:9px}
+  .panel-head h2{font-size:1.14rem}
+  .panel-body{padding:2px 16px 16px}
+  .week{margin-inline:12px;gap:2px}
+  .agenda{margin:12px 16px 2px;max-height:none}
+  .agenda li{padding:12px 0;grid-template-columns:45px minmax(0,1fr) 20px;gap:9px}
+  .task-name,.party strong{font-size:.93rem}
+  .due-panel{margin-top:16px}
+  .dues li{grid-template-columns:minmax(0,1fr) auto;padding:15px 16px;gap:10px}
+  .dues time{grid-area:2/1;font-size:.82rem}
+  .dues .amount{grid-area:1/2;font-size:.9rem}
+  .dues .mini{grid-area:2/2;padding:8px 10px;font-size:.82rem;min-height:37px}
+  .dues .party{gap:8px}
+  .type-icon{width:34px;height:34px;border-radius:9px}
+  .flow{min-height:34px}
+  .content-stack{gap:15px}
+  .tabs{gap:18px}
+  .tab{font-size:.89rem}
+  .summary-strip{grid-template-columns:1fr 1fr;padding:0}
+  .summary-cell{padding:13px 14px;min-width:0}
+  .summary-cell:nth-child(3){border-left:0}
+  .summary-cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .summary-cell strong{font-size:1.24rem}
+  .summary-cell span{font-size:.84rem}
+  .search,.filter{font-size:16px;max-width:100%}
+  .toolbar .actions{width:100%;min-width:0}
+  .toolbar .search{flex:1 1 210px}
+  .toolbar .filter{flex:1 1 140px;min-width:0}
+  .table-scroll{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tr{border-top:1px solid var(--line);padding:14px 16px;display:grid;gap:6px}
+  td,td:first-child,td:last-child{padding:0;border:0}
+  td:first-child{font-size:1.02rem;font-weight:650}
+  td:first-child .text-button{min-height:32px}
+  td:not(:first-child){display:flex;align-items:baseline;justify-content:space-between;gap:10px;text-align:right;flex-wrap:wrap;font-size:.88rem}
+  td:not(:first-child):before{content:attr(data-label);color:var(--soft);margin-right:auto;text-align:left}
+  td:not(:first-child) .small{margin:0}
+  .editor-body,.editor-head,.editor-foot{padding-inline:18px}
+  .editor-head{padding-block:12px}
+  .editor-head h2{font-size:1.24rem}
+  .editor-body{padding-block:17px}
+  .form-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .field input,.field select{min-height:46px}
+  .editor-foot .button{flex:1}
+  .toast{bottom:84px;width:max-content}
+  .cal-day{min-height:64px;padding:4px}
+  .weekday{padding:6px 0;font-size:.8rem}
+  .cal-event{padding:3px}
+  .calendar-title{min-width:108px;font-size:.9rem}
+  .panel-head:has(.calendar-title) .actions{gap:5px}
+  .editor .detail-grid{gap:14px}
+}
+@media(max-width:400px){
+  .main,.mast-inner{padding-inline:13px}
+  .heading h1{font-size:1.45rem}
+  .heading .button{padding-inline:11px}
+  .heading{gap:7px}
+  .cover{min-height:248px;padding:16px}
+  .couple h2{font-size:2.8rem}
+  .party .type-icon{display:none}
+  .mini{padding-inline:6px}
+  .editor-body{padding-inline:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.pay-option{justify-content:space-between;text-align:left;white-space:normal}
+.pay-option b{font-size:.91rem;white-space:nowrap}
+.pay-option .small{font-weight:450;margin-top:4px}
+@media(max-width:760px){
+  .editor[open]{overflow:hidden}
+  .editor-head,.editor-foot{flex-shrink:0}
+  .editor-body{overscroll-behavior:contain}
+  .editor-body .field{min-height:45px}
+  .table-panel td:not(:first-child)>.text-button{max-width:64%}
+  .content-stack .tabs{flex-wrap:wrap;gap:0 16px;overflow:visible}
+  .content-stack .tab{font-size:.86rem;min-height:44px}
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">Langsung ke konten</a>
+  <div id="app"></div>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script>
+'use strict';
+
+const demoDate = '2026-12-28';
+const storageKey = 'temuwaktu.demo.v1';
+const iconPaths = {
+  home: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  event: '<path d="M3 21h18M5 21V10a7 7 0 0 1 14 0v11M9 21v-8a3 3 0 0 1 6 0v8"/>',
+  users: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-16a3 3 0 0 1 0 6m4 10v-2a4 4 0 0 0-3-4"/>',
+  vendor: '<path d="M3 9h18l-2-5H5L3 9Zm1 0v11h16V9M9 20v-6h6v6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+  money: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4m3 0h2"/>',
+  box: '<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  pin: '<path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4 4"/>',
+  left: '<path d="m15 6-6 6 6 6"/>',
+  right: '<path d="m9 6 6 6-6 6"/>',
+  check: '<path d="m5 12 4 4 10-10"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8Zm4 11a2 2 0 0 0 4 0"/>',
+  upload: '<path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/>'
+};
+
+function icon(name, size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || ''}</svg>`;
+}
+
+const makeTerm = (id, event, label, date, amount, booking = '', payments = []) => ({id,event,label,date,amount,booking,payments});
+const payment = (date, amount) => ({date,amount,method:'Transfer bank',reference:''});
+const seed = {
+  clients: [
+    {id:'c1',name:'Nadia & Arka',contact:'Nadia Pramesti',phone:'0812 0000 0101',email:'nadia@example.com',source:'Referensi klien',status:'Booked',notes:'Akad outdoor, resepsi indoor. Siapkan venue cadangan bila hujan.',next:'2026-12-29'},
+    {id:'c2',name:'Alya & Bima',contact:'Alya Maheswari',phone:'0812 0000 0102',email:'alya@example.com',source:'Instagram',status:'Booked',notes:'Resepsi malam dengan sesi foto keluarga sebelum open gate.',next:'2027-01-06'},
+    {id:'c3',name:'Rania & Dito',contact:'Rania Anindya',phone:'0812 0000 0103',email:'rania@example.com',source:'Wedding fair',status:'Proposal',notes:'Mencari paket intimate untuk 120 tamu. Konsep garden party.',next:'2026-12-30'},
+    {id:'c4',name:'Mira & Damar',contact:'Mira Daneswari',phone:'0812 0000 0104',email:'mira@example.com',source:'Threads',status:'Inquiry',notes:'Minta daftar venue di Malang dan Batu.',next:'2027-01-04'}
+  ],
+  events: [
+    {id:'e1',client:'c1',name:'Nadia & Arka',date:'2027-01-16',venue:'Griya Sore, Malang',guests:350,package:'Full planning',status:'Persiapan',pic:'Rani',budget:128000000,notes:'Akad outdoor pukul 08.00 WIB dan resepsi pukul 11.00 WIB. Palet putih gading dan sage. Siapkan menu vegetarian untuk 15 tamu serta ruang tunggu orang tua di dekat ballroom.'},
+    {id:'e2',client:'c2',name:'Alya & Bima',date:'2027-02-06',venue:'Pendopo Laras, Batu',guests:220,package:'Wedding day coordination',status:'Persiapan',pic:'Dimas',budget:86500000,notes:'Gunakan jalur masuk timur untuk vendor. Resepsi pukul 18.00 WIB.'}
+  ],
+  vendors: [
+    {id:'v1',name:'Ronce Atelier',category:'Dekorasi',contact:'Ratri',phone:'0812 0000 0201',city:'Malang',rate:28000000,notes:'Floral, pelaminan dan signage. Load-in melalui pintu servis.'},
+    {id:'v2',name:'Meja Rasa',category:'Katering',contact:'Bayu',phone:'0812 0000 0202',city:'Malang',rate:42500000,notes:'350 pax, pilihan vegetarian dan vendor meal.'},
+    {id:'v3',name:'Sela Studio',category:'Dokumentasi',contact:'Nisa',phone:'0812 0000 0203',city:'Batu',rate:12500000,notes:'Dua fotografer, dua videografer, teaser dan dokumentasi keluarga.'},
+    {id:'v4',name:'Rias Anjani',category:'MUA',contact:'Anjani',phone:'0812 0000 0204',city:'Malang',rate:9000000,notes:'Makeup akad dan resepsi. Datang pukul 04.30 WIB.'},
+    {id:'v6',name:'Pita Kertas',category:'Undangan',contact:'Sekar',phone:'0812 0000 0206',city:'Malang',rate:2500000,notes:'Undangan dan kartu ucapan.'},
+    {id:'v5',name:'Nada Sore',category:'Hiburan',contact:'Gio',phone:'0812 0000 0205',city:'Batu',rate:6500000,notes:'Akustik, MC dan soundcheck di venue.'}
+  ],
+  bookings: [
+    {id:'b1',event:'e1',vendor:'v1',cost:28000000,status:'Confirmed',notes:'Pelaminan, meja akad, signage. Load-in H-1 pukul 16.00.'},
+    {id:'b2',event:'e1',vendor:'v2',cost:42500000,status:'Confirmed',notes:'350 pax dan 15 porsi vegetarian.'},
+    {id:'b3',event:'e1',vendor:'v3',cost:12500000,status:'Confirmed',notes:'Brief shot list keluarga sebelum technical meeting.'},
+    {id:'b4',event:'e1',vendor:'v4',cost:9000000,status:'Confirmed',notes:'Rias akad dan resepsi, touch-up sebelum open gate.'},
+    {id:'b5',event:'e1',vendor:'v5',cost:6500000,status:'Hold',notes:'Menunggu konfirmasi jadwal soundcheck.'},
+    {id:'b6',event:'e2',vendor:'v1',cost:16000000,status:'Confirmed',notes:'Dekorasi pendopo dan meja tamu.'}
+  ],
+  terms: [
+    makeTerm('t1','e1','DP klien','2026-11-15',40000000,'',[payment('2026-11-15',40000000)]),
+    makeTerm('t2','e1','Termin persiapan','2026-12-30',48000000,'',[payment('2026-12-18',22000000)]),
+    makeTerm('t3','e1','Pelunasan klien','2027-01-09',40000000),
+    makeTerm('t4','e1','DP dekorasi','2026-12-05',10000000,'b1',[payment('2026-12-05',10000000)]),
+    makeTerm('t5','e1','Pelunasan dekorasi','2027-01-07',18000000,'b1'),
+    makeTerm('t6','e1','DP katering','2026-12-12',15000000,'b2',[payment('2026-12-12',15000000)]),
+    makeTerm('t7','e1','Pelunasan katering','2027-01-12',27500000,'b2'),
+    makeTerm('t8','e1','DP dokumentasi','2026-12-12',5000000,'b3',[payment('2026-12-12',5000000)]),
+    makeTerm('t9','e1','Pelunasan dokumentasi','2027-01-15',7500000,'b3'),
+    makeTerm('t10','e1','DP MUA','2026-12-20',3000000,'b4',[payment('2026-12-20',3000000)]),
+    makeTerm('t11','e1','Pelunasan MUA','2027-01-16',6000000,'b4'),
+    makeTerm('t12','e2','DP klien','2026-12-04',26500000,'',[payment('2026-12-04',26500000)]),
+    makeTerm('t13','e2','Pelunasan klien','2027-01-30',60000000),
+    makeTerm('t14','e2','DP dekorasi','2027-01-06',6000000,'b6'),
+    makeTerm('t15','e2','Pelunasan dekorasi','2027-02-05',10000000,'b6')
+  ],
+  expenses: [{id:'x1',event:'e1',name:'Cetak rundown dan briefing kit',amount:1500000,date:'2026-12-22',notes:'Operasional internal'}, {id:'x2',event:'e1',name:'Transport survei dan technical meeting',amount:2500000,date:'2026-12-26',notes:'Operasional internal'}],
+  stock: [
+    {id:'s1',name:'HT crew',category:'Komunikasi',qty:18,unit:'unit',condition:'Baik',location:'Gudang A'},
+    {id:'s2',name:'Standing signage A3',category:'Signage',qty:8,unit:'unit',condition:'Baik',location:'Rak B2'},
+    {id:'s3',name:'Payung transparan',category:'Perlengkapan',qty:20,unit:'pcs',condition:'Baik',location:'Rak A3'},
+    {id:'s4',name:'Meja registrasi lipat',category:'Perlengkapan',qty:4,unit:'unit',condition:'Baik',location:'Gudang A'},
+    {id:'s5',name:'Kabel roll 15 meter',category:'Kelistrikan',qty:5,unit:'unit',condition:'Perlu cek',location:'Rak C1'}
+  ],
+  allocations: [{id:'a1',event:'e1',stock:'s1',qty:12,status:'Dipesan'}, {id:'a2',event:'e1',stock:'s2',qty:6,status:'Dipesan'}, {id:'a3',event:'e1',stock:'s3',qty:10,status:'Dipesan'}, {id:'a4',event:'e2',stock:'s1',qty:6,status:'Dipesan'}],
+  tasks: [
+    {id:'meet1',event:'e1',label:'Fitting busana pengantin',date:demoDate,time:'09:00',pic:'Rani',done:false},
+    {id:'meet2',event:'e2',label:'Survei lokasi resepsi',date:demoDate,time:'13:30',pic:'Dimas',done:false},
+    {id:'meet3',event:'e1',label:'Review desain dekorasi',date:demoDate,time:'16:00',pic:'Rani',done:false},
+    {id:'k1',event:'e1',label:'Konfirmasi kontrak venue',date:'2026-12-16',pic:'Rani',done:true},
+    {id:'k2',event:'e1',label:'Finalisasi layout pelaminan',date:'2026-12-22',pic:'Rani',done:true},
+    {id:'k3',event:'e1',label:'Kirim estimasi final tamu ke katering',date:'2026-12-31',pic:'Dimas',done:false},
+    {id:'k4',event:'e1',label:'Technical meeting semua vendor',date:'2027-01-04',pic:'Rani',done:false},
+    {id:'k5',event:'e1',label:'Kunci shot list foto keluarga',date:'2027-01-08',pic:'Nisa',done:false},
+    {id:'k6',event:'e2',label:'Survei jalur load-in pendopo',date:'2027-01-10',pic:'Dimas',done:false}
+  ],
+  rundown: [
+    {id:'r1',event:'e1',time:'05:00',label:'Crew call & load-in',place:'Akses servis',pic:'Dimas'},
+    {id:'r2',event:'e1',time:'07:30',label:'Persiapan akad & keluarga',place:'Taman utama',pic:'Rani'},
+    {id:'r3',event:'e1',time:'08:00',label:'Akad nikah',place:'Taman utama',pic:'Rani'},
+    {id:'r4',event:'e1',time:'11:00',label:'Open gate resepsi',place:'Ballroom',pic:'Dimas'},
+    {id:'r5',event:'e1',time:'11:45',label:'Sesi foto keluarga',place:'Pelaminan',pic:'Nisa'}
+  ]
+};
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Object.keys(seed).every(key => Array.isArray(saved[key]))) return saved;
+  } catch (error) {
+    console.warn('Penyimpanan demo tidak tersedia.', error);
+  }
+  return structuredClone(seed);
+}
+
+const data = loadData();
+const menu = [
+  ['overview','home','Beranda'], ['events','event','Acara'], ['clients','users','Klien'], ['vendors','vendor','Vendor'],
+  ['finance','money','Keuangan'], ['stock','box','Stok'], ['calendar','calendar','Kalender']
+];
+const tabs = [['brief','Brief & persiapan'],['vendors','Vendor'],['finance','Keuangan'],['stock','Stok'],['rundown','Rundown']];
+const view = {page:'overview',event:'e1',tab:'brief',scope:'',query:'',filter:'',month:0,day:0,slide:0,flow:'all'};
+const app = document.querySelector('#app');
+const editor = document.querySelector('#editor');
+const toast = document.querySelector('#toast');
+let toastTimer;
+const enc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+const number = new Intl.NumberFormat('id-ID');
+const rupiah = value => `${value < 0 ? '−' : ''}Rp${number.format(Math.abs(value))}`;
+const short = value => Math.abs(value) >= 1000000 ? `${value < 0 ? '−' : ''}Rp${new Intl.NumberFormat('id-ID',{maximumFractionDigits:2}).format(Math.abs(value) / 1000000)} jt` : rupiah(value);
+const dateObject = value => new Date(`${value}T12:00:00Z`);
+const formatDate = (value, format = {day:'numeric',month:'short',year:'numeric'}) => value ? new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',...format}).format(dateObject(value)) : '—';
+const eventDate = value => formatDate(value,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const remainingDays = value => Math.round((dateObject(value) - dateObject(demoDate)) / 86400000);
+const sum = (items, read) => items.reduce((total,item) => total + read(item),0);
+const paid = term => sum(term.payments,item => item.amount);
+const balance = term => term.amount - paid(term);
+const find = (collection,id) => data[collection].find(item => item.id === id);
+const belongs = (items,event) => event ? items.filter(item => item.event === event) : items;
+const byDate = (a,b) => a.date.localeCompare(b.date);
+const byTime = (a,b) => a.time.localeCompare(b.time);
+const initials = name => name.split(/\s|&/).filter(Boolean).slice(0,2).map(part=>part[0]).join('');
+const tag = (text, tone = '') => `<span class="tag ${tone}">${enc(text)}</span>`;
+const tone = status => ({Booked:'good',Confirmed:'good',Lunas:'good',Selesai:'good',Kembali:'good',Baik:'good',Proposal:'accent',Persiapan:'accent',Dipesan:'accent',Hold:'warn',Parsial:'warn','Perlu cek':'warn',Dipakai:'warn',Terlambat:'bad',Batal:'bad'})[status] || '';
+const statusTag = status => tag(status,tone(status));
+const label = (collection,id,key='name') => find(collection,id)?.[key] || '—';
+const matches = (...values) => values.some(value => String(value).toLocaleLowerCase('id').includes(view.query.toLocaleLowerCase('id').trim()));
+const termStatus = t => !balance(t) ? 'Lunas' : t.date < demoDate ? 'Terlambat' : paid(t) ? 'Parsial' : 'Belum dibayar';
+const bookingPayments = booking => belongs(data.terms,booking.event).filter(term => term.booking === booking.id);
+const available = stock => stock.qty - sum(data.allocations.filter(a => a.stock === stock.id && a.status !== 'Kembali'),a=>a.qty);
+const eventName = id => label('events',id);
+
+function statistics(event) {
+  const terms = belongs(data.terms,event);
+  const expenses = belongs(data.expenses,event);
+  const receipts = terms.filter(term=>!term.booking);
+  const bills = terms.filter(term=>term.booking);
+  const bookings = belongs(data.bookings,event).filter(booking=>booking.status !== 'Batal');
+  const revenue = sum(event ? data.events.filter(item=>item.id===event) : data.events,item=>item.budget);
+  const costs = sum(bookings,item=>item.cost) + sum(expenses,item=>item.amount);
+  const cashIn = sum(receipts,paid);
+  const cashOut = sum(bills,paid) + sum(expenses,item=>item.amount);
+  return {revenue,costs,cashIn,cashOut,margin:revenue-costs,receivables:sum(receipts,balance),payables:sum(bills,balance),receipts,bills,expenses};
+}
+
+function act(name, content, classes='button', attrs='') {
+  return `<button type="button" class="${classes}" data-action="${name}" ${attrs}>${content}</button>`;
+}
+
+const create = (type,text,context='',primary=true) => act(`form:${type}`,`${icon('plus',16)}${enc(text)}`,`button${primary?' primary':''}`,context?`data-id="${enc(context)}"`:'');
+const go = (page,text,classes='link-button') => act(`nav:${page}`,enc(text),classes);
+const openEvent = (id,text,classes='text-button') => act('event',enc(text),classes,`data-id="${enc(id)}"`);
+const openDetails = (type,id,text,classes='text-button') => act(`detail:${type}`,enc(text),classes,`data-id="${enc(id)}"`);
+const empty = message => `<div class="empty">${enc(message)}</div>`;
+const progress = (part,total,description,style='') => `<div class="bar-track" role="progressbar" aria-label="${enc(description)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${total?Math.min(100,Math.max(0,Math.round(part/total*100))):0}"><span class="bar-fill ${style}" style="width:${total?Math.min(100,Math.max(0,part/total*100)):0}%"></span></div>`;
+
+function panel(title,body,{action='',className='',foot=''}={}) {
+  return `<section class="panel ${className}"><header class="panel-head"><h2>${enc(title)}</h2>${action}</header>${body}${foot?`<footer class="panel-foot">${foot}</footer>`:''}</section>`;
+}
+
+function heading(title,description,action='') {
+  return `<header class="heading"><div><h1>${enc(title)}</h1>${description?`<p class="muted">${enc(description)}</p>`:''}</div>${action?`<div class="actions">${action}</div>`:''}</header>`;
+}
+
+function table(title,columns,rows,action='',emptyText='Belum ada data yang sesuai.') {
+  const rendered = rows.map(cells=>`<tr>${cells.map((cell,i)=>`<td data-label="${enc(columns[i])}">${cell}</td>`).join('')}</tr>`);
+  const markup = rows.length ? `<div class="table-scroll" tabindex="0" role="region" aria-label="${enc(title)}"><table><caption>${enc(title)}</caption><thead><tr>${columns.map(text=>`<th scope="col">${enc(text)}</th>`).join('')}</tr></thead><tbody>${rendered.join('')}</tbody></table></div>` : empty(emptyText);
+  return panel(title,markup,{action,className:'table-panel'});
+}
+
+const row = (...cells) => cells;
+const moneyCell = value => `<span class="amount">${rupiah(value)}</span>`;
+const subline = text => `<div class="small muted">${enc(text)}</div>`;
+const opt = (value,text,selected) => `<option value="${enc(value)}" ${value===selected?'selected':''}>${enc(text)}</option>`;
+const details = pairs => `<dl class="detail-grid">${pairs.map(([key,value])=>`<div><dt>${enc(key)}</dt><dd>${enc(value || '—')}</dd></div>`).join('')}</dl>`;
+const summary = entries => `<div class="summary-strip">${entries.map(([name,value,sub])=>`<div class="summary-cell"><span>${enc(name)}</span><strong>${enc(value)}</strong>${sub?`<small>${enc(sub)}</small>`:''}</div>`).join('')}</div>`;
+
+function toolbar(placeholder,filters='',actions='') {
+  return `<div class="toolbar"><div class="actions"><label class="search">${icon('search',16)}<input id="query" type="search" aria-label="${enc(placeholder)}" placeholder="${enc(placeholder)}" value="${enc(view.query)}"></label>${filters}</div><div class="actions">${actions}</div></div>`;
+}
+
+function selectFilter(name,options) {
+  return `<select class="filter" data-filter="filter" aria-label="${enc(name)}">${opt('',name,view.filter)}${options.map(v=>opt(v,v,view.filter)).join('')}</select>`;
+}
+
+function eventFilter() {
+  return `<select class="filter" data-filter="scope" aria-label="Filter acara">${opt('','Semua acara',view.scope)}${data.events.map(e=>opt(e.id,e.name,view.scope)).join('')}</select>`;
+}
+
+const covers = [
+  '1519741497674-611481863552',
+  '1532712938310-34cb3982ef74',
+  '1519225421980-715cb0215aed'
+];
+function cover(event) {
+  const i = data.events.findIndex(item=>item.id===event.id);
+  return `https://images.unsplash.com/photo-${covers[Math.min(i,2)]}?w=1200&q=85`;
+}
+function offsetDate(days) {
+  const day = dateObject(demoDate);
+  day.setUTCDate(day.getUTCDate()+days);
+  return day.toISOString().slice(0,10);
+}
+
+function activeEvents() {
+  return data.events.filter(e=>e.status==='Persiapan').sort(byDate);
+}
+
+function hero(events) {
+  if (!events.length) return panel('Acara mendatang',empty('Belum ada acara aktif.'),{action:create('event','Tambah acara')});
+  const index = view.slide % events.length;
+  const event = events[index];
+  const days = remainingDays(event.date);
+  const when = days===0?'Hari ini':days>0?`${days} hari lagi`:`${-days} hari lalu`;
+  const move = (direction,description) => act('slide:'+direction,icon(direction>0?'right':'left',19),'circle',`aria-label="${description}"`);
+  return `<section class="cover" aria-label="Acara mendatang">
+    <img src="${cover(event)}" alt="" fetchpriority="high">
+    <div class="cover-top"><span>${icon('calendar',16)}${when}</span>
+    ${events.length>1?`<div class="actions">${move(-1,'Acara sebelumnya')}${move(1,'Acara berikutnya')}</div>`:''}</div>
+    <div class="couple" aria-live="polite"><h2>${enc(event.name)}</h2>
+      <div class="venue">${enc(eventDate(event.date))}<span>${enc(event.venue)}</span></div>
+      ${openEvent(event.id,'Buka acara','button light')}
+    </div></section>`;
+}
+
+function taskList(tasks) {
+  if (!tasks.length) return empty('Belum ada checklist.');
+  return `<ul class="clean-list">${tasks.map(task=>`<li class="${task.done?'task-done':''}"><div class="inline"><input type="checkbox" class="task-check" data-task="${enc(task.id)}" aria-label="Selesaikan ${enc(task.label)}" ${task.done?'checked':''}><div><div class="task-name">${openDetails('task',task.id,task.label)}</div>${subline(`${task.pic} · ${formatDate(task.date,{day:'numeric',month:'short'})}`)}</div></div>${task.done?statusTag('Selesai'):''}</li>`).join('')}</ul>`;
+}
+
+function agenda() {
+  const items = [
+    ...data.tasks.map(t=>({...t,kind:'task'})),
+    ...data.terms.filter(t=>balance(t)>0).map(t=>({...t,kind:'term',pic:short(balance(t))})),
+    ...activeEvents().map(e=>({...e,kind:'event',label:e.name,event:e.id})),
+    ...data.clients.filter(c=>c.next&& !['Booked','Tidak lanjut'].includes(c.status)).map(c=>({...c,kind:'client',date:c.next,label:'Follow-up '+c.name,pic:c.contact}))
+  ].sort((a,b)=>(a.time||'24:00').localeCompare(b.time||'24:00'));
+  const selected=offsetDate(view.day);
+  const week = Array.from({length:7},(_,i)=>{
+    const date=offsetDate(i);
+    const name=formatDate(date,{weekday:'short'});
+    return act('day:'+i,`<span>${enc(name)}</span><b>${Number(date.slice(-2))}</b>`,'day'+(items.some(t=>t.date===date&&!t.done)?' scheduled':''),`aria-label="${enc(eventDate(date))}" aria-pressed="${i===view.day}"`);
+  });
+  const list=items.filter(t=>t.date===selected);
+  const rows=list.map(t=>{
+    const title=t.kind==='event'?openEvent(t.id,t.label):openDetails(t.kind,t.id,t.label);
+    const meta=[t.event&&eventName(t.event),t.pic].filter(Boolean).join(' · ');
+    const check=t.kind==='task'?`<input type="checkbox" class="task-check" data-task="${t.id}" aria-label="Selesaikan ${enc(t.label)}" ${t.done?'checked':''}>`:icon(t.kind==='term'?'money':'calendar');
+    return `<li class="${t.done?'task-done':''}"><time>${t.time?enc(t.time.replace(':','.')):icon(t.kind==='term'?'money':'calendar')}</time><div><div class="task-name">${title}</div>${subline(meta)}</div>${check}</li>`;
+  });
+  return panel(view.day===0?'Agenda hari ini':formatDate(selected,{weekday:'long',day:'numeric',month:'short'}),`<div class="week">${week.join('')}</div><ul class="agenda">${rows.join('')||empty('Jadwal kosong pada tanggal ini.')}</ul>`,{className:'agenda-panel',action:act('schedule',icon('plus',19),'icon-button','aria-label="Tambah tugas" title="Tambah tugas"')});
+}
+
+function duePanel() {
+  const terms=data.terms.filter(t=>balance(t)>0 &&
+    (view.flow==='all'||(view.flow==='out')===Boolean(t.booking))).sort(byDate);
+  const filters=[['all','Semua'],['in','Klien'],['out','Vendor']].map(([id,name])=>
+    act('flow:'+id,name,'flow',`aria-pressed="${view.flow===id}"`)).join('');
+  const list=terms.slice(0,4).map(t=>{
+    const vendor = t.booking&&find('vendors',find('bookings',t.booking).vendor);
+    const who=vendor?vendor.name:eventName(t.event);
+    return `<li><div class="party"><span class="type-icon ${vendor?'out':''}">${icon(vendor?'vendor':'users',19)}</span><div><strong>${openDetails('term',t.id,who)}</strong>${subline(t.label)}</div></div>
+      <span class="direction">${vendor?'Bayar vendor':'Tagih klien'}</span>
+      <time>${formatDate(t.date)}</time><strong class="amount">${rupiah(balance(t))}</strong>
+      ${act('form:payment','Catat pembayaran','button mini',`data-id="${t.id}"`)}</li>`;
+  });
+  return panel('Jatuh tempo terdekat',`<ul class="dues">${list.join('')||empty('Semua termin sudah lunas.')}</ul>`,{action:`<div class="flows">${filters}</div>`,className:'due-panel',foot:go('finance','Lihat semua transaksi')});
+}
+
+function overview() {
+  const events=activeEvents();
+  const actions=act('quick',icon('plus',18)+' Tambah','button primary');
+  return `${heading('Selamat pagi, Rani',eventDate(demoDate),actions)}
+    <div class="home-grid">${hero(events)}${agenda()}</div>
+    ${duePanel()}`;
+}
+
+function payments() {
+  const open = data.terms.filter(t=>balance(t)>0).sort(byDate);
+  const rows = open.map(t=>{
+    const name=t.booking?label('vendors',find('bookings',t.booking).vendor):eventName(t.event);
+    const title=`<span>${enc(name)}${subline(t.label+' · '+formatDate(t.date))}</span><b>${rupiah(balance(t))}</b>`;
+    return act('form:payment',title,'quick-option pay-option',`data-id="${t.id}"`);
+  });
+  drawer('Pilih tagihan',`<div class="editor-body options">${rows.join('')||empty('Semua tagihan sudah lunas.')}</div>`);
+}
+
+function quick() {
+  const add=[['client','users','Tambah klien'],['booking','vendor','Booking vendor'],['event','event','Buat acara'],['task','check','Tambah tugas'],['income','money','Buat tagihan klien'],['expense','money','Catat biaya']];
+  const options=add.map(([type,glyph,title])=>act('form:'+type,icon(glyph,20)+title,'quick-option')).join('');
+  drawer('Tambah',`<div class="editor-body options">${act('payments',icon('money',20)+'Catat pembayaran','quick-option')}${options}</div>`);
+}
+
+function more() {
+  const options=menu.filter(([id])=>['events','calendar','stock'].includes(id)).map(([id,glyph,title])=>act('nav:'+id,icon(glyph,20)+title,'quick-option')).join('');
+  drawer('Menu lainnya',`<div class="editor-body options">${options}${act('about',icon('alert',19)+'Tentang demo','quick-option')}</div>`);
+}
+
+function about() {
+  drawer('Mode demo',`<div class="editor-body"><p>Data contoh memakai tanggal 28 Desember 2026. Perubahan hanya tersimpan di browser ini. Gunakan data fiktif untuk mencoba alur kerja.</p><p class="note">Pembayaran yang dicatat tidak memindahkan uang.</p></div><div class="editor-foot">${act('dismiss','Tutup')}</div>`);
+}
+
+function render() {
+  const selected=view.page==='event'?'events':view.page;
+  const nav=menu.map(([id,glyph,text])=>act('nav:'+id,icon(glyph,19)+enc(text),'nav-button n-'+id,selected===id?'aria-current="page"':'')).join('');
+  const logo=`<svg width="38" height="34" viewBox="0 0 42 36" fill="none" aria-hidden="true">
+    <path d="M21 12C10 -3 0 7 4 16C6 21 14 21 21 12ZM21 12C32 -3 42 7 38 16C36 21 28 21 21 12ZM21 12C19 22 15 28 10 31M21 12C23 22 27 28 32 31" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Temuwaktu`;
+  app.innerHTML=`<header class="mast"><div class="mast-inner">
+    ${act('nav:overview',logo,'brand','aria-label="Temuwaktu, beranda"')}
+    <nav class="nav" aria-label="Navigasi utama">${nav}${act('more',icon('menu',20)+'Lainnya','nav-button more',['events','stock','calendar'].includes(selected)?'aria-current="page"':'')}</nav>
+    <div class="actions user-tools">${act('about','Demo','demo','aria-label="Tentang demo"')}${act('alerts',icon('bell',21),'icon-button bell','aria-label="Lihat pengingat"')}</div>
+    </div></header><main id="content" class="main" tabindex="-1">${(renderers[view.page]||overview)()}</main>`;
+}
+
+
+
+function eventsPage() {
+  const events = data.events.filter(e=>matches(e.name,e.venue,e.pic)&&(!view.filter||e.status===view.filter)).sort(byDate);
+  return `${heading('Acara','Jadwal dan ruang kerja setiap wedding.',create('event','Acara baru'))}<div class="content-stack">${toolbar('Cari acara atau venue',selectFilter('Semua status',['Persiapan','Selesai','Batal']))}${table('Daftar acara',['Pasangan dan venue','Tanggal','Tamu','PIC','Status'],events.map(e=>row(`<strong>${openEvent(e.id,e.name)}</strong>${subline(e.venue)}`,enc(eventDate(e.date)),number.format(e.guests),enc(e.pic),statusTag(e.status))))}</div>`;
+}
+
+function clientPage() {
+  const clients = data.clients.filter(c=>matches(c.name,c.contact,c.phone,c.email)&&(!view.filter||c.status===view.filter));
+  const count = status => data.clients.filter(c=>c.status===status).length;
+  return `${heading('Klien','Kontak pasangan, kebutuhan acara, dan tindak lanjut.',create('client','Tambah klien'))}<div class="content-stack">
+  ${summary([['Inquiry',String(count('Inquiry'))],['Konsultasi',String(count('Konsultasi'))],['Proposal',String(count('Proposal'))],['Booked',String(count('Booked'))]])}
+  ${toolbar('Cari klien atau kontak',selectFilter('Semua tahap',['Inquiry','Konsultasi','Proposal','Booked','Tidak lanjut']))}
+  ${table('Database klien',['Pasangan','Kontak utama','Sumber','Tahap','Follow-up'],clients.map(c=>row(`<strong>${openDetails('client',c.id,c.name)}</strong>`,`${enc(c.contact)}${subline(c.phone)}`,enc(c.source),statusTag(c.status),enc(formatDate(c.next)))))}</div>`;
+}
+
+function bookingTable(event,showScope=false) {
+  const bookings = belongs(data.bookings,event).filter(b=>matches(label('vendors',b.vendor),eventName(b.event),label('vendors',b.vendor,'category')));
+  const columns = ['Vendor',...(showScope?['Acara']:[]),'Booking','Nilai booking','Dibayar','Sisa kontrak'];
+  const rows = bookings.map(b=>{
+    const received = sum(bookingPayments(b),paid);
+    return row(`<strong>${openDetails('booking',b.id,label('vendors',b.vendor))}</strong>${subline(label('vendors',b.vendor,'category'))}`,...(showScope?[openEvent(b.event,eventName(b.event))]:[]),statusTag(b.status),moneyCell(b.cost),moneyCell(received),b.status==='Batal'?'—':moneyCell(b.cost-received));
+  });
+  return table('Booking vendor',columns,rows,showScope?'':create('booking','Booking vendor',event), 'Belum ada booking vendor yang sesuai.');
+}
+
+function vendorsPage() {
+  const categories = [...new Set(data.vendors.map(v=>v.category))].sort();
+  const vendors = data.vendors.filter(v=>matches(v.name,v.category,v.contact,v.city)&&(!view.filter||v.category===view.filter));
+  return `${heading('Vendor','Direktori mitra, konfirmasi booking, dan pembayaran.',create('booking','Booking vendor')+create('vendor','Vendor baru','',false))}<div class="content-stack">
+  ${toolbar('Cari vendor atau kategori',selectFilter('Semua kategori',categories))}
+  ${table('Direktori vendor',['Vendor','Kategori','Kontak','Area','Tarif referensi'],vendors.map(v=>row(`<strong>${openDetails('vendor',v.id,v.name)}</strong>`,enc(v.category),`${enc(v.contact)}${subline(v.phone)}`,enc(v.city),moneyCell(v.rate))))}
+  ${bookingTable('',true)}</div>`;
+}
+
+function termTable(event,type,terms) {
+  const incoming = type==='in';
+  const columns = ['Termin',...(event?[]:['Acara']),'Jatuh tempo','Tagihan','Dibayar','Sisa','Status'];
+  const sorted = [...terms].sort(byDate).filter(t=>matches(t.label,eventName(t.event),label('vendors',find('bookings',t.booking)?.vendor))&&(!view.filter||termStatus(t)===view.filter));
+  const rows = sorted.map(t=>row(`<strong>${openDetails('term',t.id,t.label)}</strong>${t.booking?subline(label('vendors',find('bookings',t.booking)?.vendor)):''}`,...(event?[]:[openEvent(t.event,eventName(t.event))]),enc(formatDate(t.date)),moneyCell(t.amount),moneyCell(paid(t)),moneyCell(balance(t)),statusTag(termStatus(t))));
+  return table(incoming?'Tagihan klien':'Tagihan vendor',columns,rows,create(incoming?'income':'vendorTerm','Tambah termin',event,false),'Belum ada termin yang sesuai.');
+}
+
+function financeContent(event,withToolbar) {
+  const s = statistics(event);
+  const projection = s.revenue ? `${new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(s.margin/s.revenue*100)}% dari nilai kontrak` : 'Belum ada nilai kontrak';
+  const expenses = s.expenses.filter(x=>matches(x.name,eventName(x.event)));
+  return `<div class="content-stack">${summary([['Kas masuk',short(s.cashIn),`Piutang termin ${short(s.receivables)}`],['Kas keluar',short(s.cashOut),`Utang termin vendor ${short(s.payables)}`],['Kas bersih',short(s.cashIn-s.cashOut),'Kas masuk dikurangi kas keluar'],['Estimasi margin',short(s.margin),projection]])}
+    ${withToolbar?toolbar('Cari termin atau acara',`${eventFilter()}${selectFilter('Semua status',['Belum dibayar','Parsial','Terlambat','Lunas'])}`,act('export',`${icon('upload',15)} Ekspor CSV`)):''}
+    ${termTable(event,'in',s.receipts)}${termTable(event,'out',s.bills)}
+    ${table('Biaya operasional',['Pengeluaran',...(event?[]:['Acara']),'Tanggal','Nominal','Catatan'],expenses.map(x=>row(`<strong>${openDetails('expense',x.id,x.name)}</strong>`,...(event?[]:[openEvent(x.event,eventName(x.event))]),enc(formatDate(x.date)),moneyCell(x.amount),enc(x.notes))),create('expense','Catat biaya',event,false),'Belum ada biaya operasional.')}</div>`;
+}
+
+function allocationTable(event) {
+  const allocations = belongs(data.allocations,event).filter(a=>matches(label('stock',a.stock),eventName(a.event)));
+  const rows = allocations.map(a=>row(`<strong>${openDetails('allocation',a.id,label('stock',a.stock))}</strong>`,...(event?[]:[openEvent(a.event,eventName(a.event))]),`${number.format(a.qty)} ${enc(label('stock',a.stock,'unit'))}`,statusTag(a.status)));
+  return table('Alokasi stok',['Barang',...(event?[]:['Acara']),'Jumlah','Status'],rows,create('allocation','Alokasikan stok',event),'Belum ada alokasi untuk acara ini.');
+}
+
+function stockPage() {
+  const items = data.stock.filter(s=>matches(s.name,s.category,s.location)&&(!view.filter||s.condition===view.filter));
+  return `${heading('Stok','Inventaris gudang dan pemakaian per acara.',create('stock','Barang baru'))}<div class="content-stack">${toolbar('Cari barang atau lokasi',selectFilter('Semua kondisi',['Baik','Perlu cek','Rusak']))}
+    ${table('Inventaris',['Barang','Kategori','Lokasi','Stok total','Tersedia','Kondisi'],items.map(s=>row(`<strong>${openDetails('stock',s.id,s.name)}</strong>`,enc(s.category),enc(s.location),`${number.format(s.qty)} ${enc(s.unit)}`,available(s)>0?`${number.format(available(s))} ${enc(s.unit)}`:tag('Habis dialokasikan','warn'),statusTag(s.condition))))}${allocationTable('')}</div>`;
+}
+
+function eventPage(event) {
+  if (!event) return eventsPage();
+  const taskItems = belongs(data.tasks,event.id).sort(byDate);
+  const done = taskItems.filter(t=>t.done).length;
+  const client = find('clients',event.client);
+  const panels = {
+    brief:()=>`<div class="split">${panel('Kebutuhan klien',`<div class="panel-body">${details([['Paket',event.package],['PIC acara',event.pic],['Perkiraan tamu',`${number.format(event.guests)} orang`],['Nilai kontrak',rupiah(event.budget)],['Kontak utama',client?.contact],['Telepon',client?.phone]])}<p class="note" style="margin-top:15px">${enc(event.notes||'Belum ada catatan brief.')}</p></div>`,{action:client?openDetails('client',client.id,'Profil klien','link-button'):''})}${panel('Checklist persiapan',`<div class="panel-body"><p class="small muted" style="margin-bottom:7px">${done} dari ${taskItems.length} selesai</p>${progress(done,taskItems.length,'Checklist persiapan')}${taskList(taskItems)}</div>`,{action:create('task','Tugas',event.id,false)})}</div>`,
+    vendors:()=>bookingTable(event.id),
+    finance:()=>financeContent(event.id,false),
+    stock:()=>allocationTable(event.id),
+    rundown:()=>table('Rundown hari-H',['Waktu (WIB)','Kegiatan','Lokasi','PIC'],belongs(data.rundown,event.id).sort(byTime).map(r=>row(`<strong class="mono">${enc(r.time)}</strong>`,openDetails('rundown',r.id,r.label),enc(r.place),enc(r.pic))),create('rundown','Tambah sesi',event.id),'Belum ada sesi rundown.')
+  };
+  return `${heading(event.name,`${eventDate(event.date)} · ${event.venue}`,act('form:event','Edit acara','button',`data-id="${enc(event.id)}" data-edit="true"`))}<div class="content-stack"><div class="inline">${statusTag(event.status)}<span class="muted small">${enc(event.package)} · ${number.format(event.guests)} tamu</span></div><nav class="tabs" aria-label="Modul acara">${tabs.map(([id,text])=>act(`tab:${id}`,enc(text),'tab',`aria-current="${view.tab===id}"`)).join('')}</nav>${(panels[view.tab]||panels.brief)()}</div>`;
+}
+
+function calendar() {
+  const today = dateObject(demoDate);
+  const first = new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()+view.month,1,12));
+  const year = first.getUTCFullYear();
+  const month = first.getUTCMonth();
+  const prefix = `${year}-${String(month+1).padStart(2,'0')}`;
+  const total = new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  const skip = (first.getUTCDay()+6)%7;
+  const calendarItems = data.events.filter(e=>e.date.startsWith(prefix)&&e.status!=='Batal').sort(byDate);
+  const grid = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(day=>`<div class="weekday">${day}</div>`);
+  for (let index=0;index<Math.ceil((total+skip)/7)*7;index++) {
+    const day = index-skip+1;
+    if (day<1||day>total) { grid.push('<div class="cal-day blank" aria-hidden="true"></div>'); continue; }
+    const date = `${prefix}-${String(day).padStart(2,'0')}`;
+    const items = calendarItems.filter(e=>e.date===date);
+    grid.push(`<div class="cal-day ${date===demoDate?'is-today':''}"><span>${day}</span>${items.map(e=>openEvent(e.id,e.name,'cal-event')).join('')}</div>`);
+  }
+  const controls = `<div class="actions">${act('month:-1',icon('left',16),'icon-button','aria-label="Bulan sebelumnya"')}<span class="calendar-title">${enc(formatDate(`${prefix}-01`,{month:'long',year:'numeric'}))}</span>${act('month:1',icon('right',16),'icon-button','aria-label="Bulan berikutnya"')}${act('month:0','Hari ini')}</div>`;
+  return `${heading('Kalender','Lihat jadwal wedding berdasarkan tanggal acara.',create('event','Acara baru'))}<div class="content-stack">${panel('Jadwal acara',`<div class="calendar">${grid.join('')}</div>`,{action:controls})}${table('Acara bulan ini',['Tanggal','Pasangan','Venue','PIC'],calendarItems.map(e=>row(enc(eventDate(e.date)),openEvent(e.id,e.name),enc(e.venue),enc(e.pic))),'','Belum ada acara bulan ini.')}</div>`;
+}
+
+const renderers = {overview,events:eventsPage,clients:clientPage,vendors:vendorsPage,finance:()=>heading('Keuangan','Pemasukan, pembayaran vendor, biaya, dan margin per wedding.')+financeContent(view.scope,true),stock:stockPage,calendar,event:()=>eventPage(find('events',view.event))};
+
+const field = (key,title,type='text',extra={}) => ({key,title,type,...extra});
+const textField = (key,title,extra) => field(key,title,'text',extra);
+const countField = (key,title,min=0) => field(key,title,'number',{min});
+const dateField = (key,title,extra) => field(key,title,'date',extra);
+const noteField = (key='notes',title='Catatan') => field(key,title,'textarea',{wide:true,optional:true});
+const choices = (key,title,values) => field(key,title,'select',{options:values.map(value=>[value,value])});
+const related = (key,title,collection,name='name') => field(key,title,'select',{options:data[collection].map(item=>[item.id,item[name]])});
+const eventField = () => related('event','Acara','events');
+
+function formSpec(type) {
+  const specs = {
+    client: ['clients','klien',[textField('name','Nama pasangan'),textField('contact','Kontak utama'),field('phone','Telepon','tel'),field('email','Email','email',{optional:true}),textField('source','Sumber lead',{optional:true}),choices('status','Tahap',['Inquiry','Konsultasi','Proposal','Booked','Tidak lanjut']),dateField('next','Follow-up berikutnya',{optional:true}),noteField('notes','Brief dan kebutuhan')]],
+    event: ['events','acara',[related('client','Klien', 'clients'),textField('name','Nama acara'),dateField('date','Tanggal acara'),textField('venue','Venue'),countField('guests','Perkiraan tamu',1),textField('package','Paket'),textField('pic','PIC acara'),countField('budget','Nilai kontrak (Rp)'),choices('status','Status',['Persiapan','Selesai','Batal']),noteField('notes','Kebutuhan acara')]],
+    vendor: ['vendors','vendor',[textField('name','Nama vendor'),textField('category','Kategori layanan'),textField('contact','PIC vendor'),field('phone','Telepon','tel'),textField('city','Kota atau area'),countField('rate','Tarif referensi (Rp)'),noteField()]],
+    booking: ['bookings','booking vendor',[eventField(),related('vendor','Vendor','vendors'),countField('cost','Nilai booking (Rp)',1),choices('status','Status booking',['Hold','Confirmed','Batal']),noteField()]],
+    stock: ['stock','barang',[textField('name','Nama barang'),textField('category','Kategori'),countField('qty','Jumlah stok'),textField('unit','Satuan'),textField('location','Lokasi simpan'),choices('condition','Kondisi',['Baik','Perlu cek','Rusak'])]],
+    allocation: ['allocations','alokasi stok',[eventField(),field('stock','Barang','select',{options:data.stock.map(s=>[s.id,`${s.name} · ${available(s)} tersedia`])}),countField('qty','Jumlah',1),choices('status','Status',['Dipesan','Dipakai','Kembali'])]],
+    income: ['terms','termin klien',[eventField(),textField('label','Nama termin'),dateField('date','Jatuh tempo'),countField('amount','Nominal termin (Rp)',1)]],
+    vendorTerm: ['terms','termin vendor',[field('booking','Booking vendor','select',{options:data.bookings.filter(b=>b.status==='Confirmed').map(b=>[b.id,`${eventName(b.event)} · ${label('vendors',b.vendor)}`])}),textField('label','Nama termin'),dateField('date','Jatuh tempo'),countField('amount','Nominal termin (Rp)',1)]],
+    expense: ['expenses','biaya operasional',[eventField(),textField('name','Nama pengeluaran'),countField('amount','Nominal (Rp)',1),dateField('date','Tanggal bayar'),noteField()]],
+    task: ['tasks','tugas',[eventField(),textField('label','Nama tugas'),dateField('date','Tenggat'),field('time','Jam (WIB)','time',{optional:true}),textField('pic','PIC')]],
+    rundown: ['rundown','sesi rundown',[eventField(),field('time','Mulai (WIB)','time'),textField('label','Kegiatan'),textField('place','Lokasi atau titik kumpul'),textField('pic','PIC')]],
+    payment: ['payments','pembayaran',[countField('amount','Nominal dibayar (Rp)',1),dateField('date','Tanggal bayar'),choices('method','Metode',['Transfer bank','Tunai','Lainnya']),textField('reference','Referensi pembayaran',{optional:true})]]
+  };
+  return specs[type];
+}
+
+function drawer(title,body,footer='') {
+  editor.className = 'editor';
+  editor.innerHTML = `<header class="editor-head"><h2 id="editor-title">${enc(title)}</h2>${act('dismiss',icon('close',18),'icon-button','aria-label="Tutup panel"')}</header>${body}${footer}`;
+  if (!editor.open) editor.showModal();
+  editor.scrollTop = 0;
+}
+
+function renderField(f,value) {
+  const req = f.optional?'':'required';
+  const content = f.type==='select'
+    ? `<select name="${f.key}" ${req}>${opt('','Pilih '+f.title.toLowerCase(),value)}${f.options.map(([id,title])=>opt(id,title,value)).join('')}</select>`
+    : f.type==='textarea'
+      ? `<textarea name="${f.key}" maxlength="1000" ${req}>${enc(value)}</textarea>`
+      : `<input name="${f.key}" type="${f.type}" value="${enc(value)}" ${f.type==='number'?`min="${f.min}" max="100000000000" step="1" inputmode="numeric"`:f.type==='date'?'min="2020-01-01" max="2100-12-31"':'maxlength="150"'} ${req}>`;
+  return `<label class="field ${f.wide?'wide':''}"><span>${enc(f.title)}${f.optional?' <span class="muted">(opsional)</span>':''}</span>${content}</label>`;
+}
+
+function form(type,id='',edit=false,client='') {
+  const spec = formSpec(type);
+  if (!spec) return;
+  const [collection,title,fields] = spec;
+  const item = edit?find(collection,id):null;
+  const term = type==='payment'?find('terms',id):null;
+  if ((edit&&!item)||(type==='payment'&&(!term||balance(term)<=0))) return;
+  const defaults = {status:{event:'Persiapan',client:'Inquiry',booking:'Hold',allocation:'Dipesan'}[type],condition:'Baik',method:'Transfer bank'};
+  const values = item || {...defaults,event:find('events',id)?.id || '',booking:find('bookings',id)?.id || '',client,name:client?label('clients',client):'',date:demoDate,amount:term?balance(term):''};
+  if (type==='vendorTerm' && find('events',id)) fields[0].options=fields[0].options.filter(([booking])=>find('bookings',booking)?.event===id);
+  if(type==='task'&&!edit) values.pic='Rani';
+  if(type==='event'&&client&&!edit) values.notes=find('clients',client)?.notes||'';
+  if(type==='booking'&&!edit) {
+    const choices=fields.find(field=>field.key==='event');
+    choices.options=choices.options.filter(([key])=>find('events',key).status==='Persiapan');
+  }
+  if(type==='booking'&&!edit) values.status='Confirmed';
+  if(type==='vendorTerm'&&!edit && values.booking) {
+    const chosen=find('bookings',values.booking);
+    values.amount=chosen.cost-sum(bookingPayments(chosen),t=>t.amount);
+  }
+  const unavailable = fields.find(f=>f.type==='select'&&!f.options.length);
+  const context = term ? `<div class="pay-intro"><b>${enc(term.booking?label('vendors',find('bookings',term.booking).vendor):eventName(term.event))} · ${enc(term.label)}</b><div>Sisa tagihan ${rupiah(balance(term))}</div></div>` : '';
+  const prerequisites = {client:'Tambahkan klien terlebih dahulu.',event:'Tambahkan acara terlebih dahulu.',vendor:'Tambahkan vendor ke direktori terlebih dahulu.',booking:'Konfirmasi booking vendor terlebih dahulu.',stock:'Tambahkan barang ke inventaris terlebih dahulu.'};
+  drawer(`${edit?'Edit':type==='payment'?'Catat':'Tambah'} ${title}`,`<form data-type="${type}" data-id="${enc(id)}" data-edit="${edit}"><div class="editor-body">${context}${unavailable?`<p class="error">${enc(prerequisites[unavailable.key]||'Lengkapi data terkait terlebih dahulu.')}</p>`:''}<div class="form-grid">${fields.map(f=>renderField(f,values[f.key]??'')).join('')}</div><p class="error" role="alert" id="form-error" hidden></p></div><footer class="editor-foot">${act('dismiss','Batal')}<button type="submit" class="button primary" ${unavailable?'disabled':''}>Simpan</button></footer></form>`);
+  const formElement=editor.querySelector('form');
+  if(type==='booking'&&!edit && formElement) {
+    const {event:project,vendor,cost}=formElement.elements;
+    const refreshVendors=()=>{
+      const busy=data.bookings.filter(b=>b.event===project.value&&b.status!=='Batal').map(b=>b.vendor);
+      vendor.innerHTML=opt('','Pilih vendor','')+data.vendors.filter(v=>!busy.includes(v.id)).map(v=>opt(v.id, v.name+' · '+v.category,'')).join('');
+      vendor.disabled=!project.value;
+      cost.value='';
+      if(project.value&&vendor.options.length===1) vendor.options[0].text='Semua vendor sudah dipesan';
+    };
+    project.addEventListener('change',refreshVendors);
+    vendor.addEventListener('change',()=>{cost.value=find('vendors',vendor.value)?.rate||'';});
+    refreshVendors();
+  }
+  if(type==='event'&&!edit && formElement){
+    formElement.elements.client.addEventListener('change',e=>{
+      const client=find('clients',e.target.value);
+      formElement.elements.namedItem('name').value=client?.name||'';
+      formElement.elements.notes.value=client?.notes||'';
+    });
+  }
+  if(type==='payment'&&formElement){
+    const amount=formElement.elements.amount;
+    const info=document.createElement('span');
+    info.className='money-preview';
+    amount.after(info);
+    const update=()=>{info.textContent='Sisa setelah pembayaran '+rupiah(balance(term)-Number(amount.value));};
+    amount.addEventListener('input',update);
+    update();
+  }
+  if(window.matchMedia?.('(min-width: 760px)').matches) editor.querySelector('input,select,textarea')?.focus();
+}
+
+function notify(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ toast.hidden=true; },3300);
+}
+
+function persist(message) {
+  try { localStorage.setItem(storageKey,JSON.stringify(data)); }
+  catch { message += ' Penyimpanan browser tidak tersedia untuk sesi berikutnya.'; }
+  notify(message);
+}
+
+function navigate(page,event='',tab='brief') {
+  if (!renderers[page]) return;
+  Object.assign(view,{page,event:event||view.event,tab,query:'',filter:'',scope:''});
+  if (editor.open) editor.close();
+  const hash = page==='event'?`event/${view.event}/${tab}`:page;
+  if (location.hash.slice(1)!==hash) history.pushState(null,'',`#${hash}`);
+  render();
+  document.querySelector('#content').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function restoreRoute() {
+  const [page,event,tab] = location.hash.slice(1).split('/');
+  const valid = page==='event'?find('events',event):Object.hasOwn(renderers,page);
+  Object.assign(view,{page:valid?page:'overview',event:event||'e1',tab:tabs.some(([id])=>id===tab)?tab:'brief',query:'',filter:'',scope:''});
+  if (editor.open) editor.close();
+  render();
+}
+
+function detail(type,id) {
+  const types = {client:'clients',vendor:'vendors',booking:'bookings',term:'terms',stock:'stock',allocation:'allocations',task:'tasks',rundown:'rundown',expense:'expenses'};
+  const item = find(types[type],id);
+  if (!item) return;
+  const text = item.name||item.label||label(type==='booking'?'vendors':'stock',item.vendor||item.stock);
+  let body = '';
+  let footer = '';
+  const edit = (kind,label='Edit')=>act(`form:${kind}`,enc(label),'button',`data-id="${enc(id)}" data-edit="true"`);
+  if (type==='client') {
+    body = details([['Kontak utama',item.contact],['Telepon',item.phone],['Email',item.email],['Sumber',item.source],['Tahap',item.status],['Follow-up',formatDate(item.next)]]);
+    const events = data.events.filter(e=>e.client===id);
+    if (events.length) body+=`<h3 style="margin-top:14px">Acara terkait</h3><ul class="clean-list">${events.map(e=>`<li>${openEvent(e.id,e.name)}<span class="muted small">${enc(formatDate(e.date))}</span></li>`).join('')}</ul>`;
+    footer=edit('client')+act('convertClient','Buat acara','button primary',`data-id="${enc(id)}"`);
+  }
+  if (type==='vendor') {
+    body=details([['Kategori',item.category],['PIC',item.contact],['Telepon',item.phone],['Area',item.city],['Tarif referensi',rupiah(item.rate)]]);
+    const bookings = data.bookings.filter(b=>b.vendor===id && b.status!=='Batal');
+    body+=`<h3 style="margin-top:14px">Jadwal booking</h3><ul class="clean-list">${bookings.map(b=>`<li>${openDetails('booking',b.id,eventName(b.event))}<span class="muted small">${enc(formatDate(label('events',b.event,'date')))}</span></li>`).join('')}</ul>`;
+    footer=edit('vendor');
+  }
+  if (type==='booking') {
+    const terms = bookingPayments(item).sort(byDate);
+    body=details([['Acara',eventName(item.event)],['Status booking',item.status],['Nilai booking',rupiah(item.cost)],['Sudah dibayar',rupiah(sum(terms,paid))],['Sisa kontrak',rupiah(item.cost-sum(terms,paid))],['Belum dijadwalkan',rupiah(item.cost-sum(terms,t=>t.amount))]]);
+    body+=`<h3 style="margin-top:14px">Termin vendor</h3>${terms.length?`<ul class="clean-list">${terms.map(t=>`<li><div>${openDetails('term',t.id,t.label)}${subline(`${formatDate(t.date)} · Sisa ${rupiah(balance(t))}`)}</div>${statusTag(termStatus(t))}</li>`).join('')}</ul>`:empty('Belum ada termin vendor.')}`;
+    footer=edit('booking')+(item.status==='Confirmed'?create('vendorTerm','Tambah termin',id):'');
+  }
+  if (type==='term') {
+    body=details([['Acara',eventName(item.event)],['Pihak',item.booking?label('vendors',find('bookings',item.booking)?.vendor):eventName(item.event)],['Jatuh tempo',formatDate(item.date)],['Status',termStatus(item)],['Nilai tagihan',rupiah(item.amount)],['Dibayar',rupiah(paid(item))],['Sisa',rupiah(balance(item))]]);
+    body+=`<h3 style="margin-top:14px">Riwayat pembayaran</h3>${item.payments.length?`<ul class="clean-list">${item.payments.map(p=>`<li><div><strong>${enc(p.method)}</strong>${subline([formatDate(p.date),p.reference].filter(Boolean).join(' · '))}</div><span class="amount">${rupiah(p.amount)}</span></li>`).join('')}</ul>`:empty('Belum ada pembayaran.')}`;
+    footer=edit(item.booking?'vendorTerm':'income')+(balance(item)>0?act('form:payment','Catat pembayaran','button primary',`data-id="${enc(id)}"`):'');
+  }
+  if (type==='stock') {
+    body=details([['Kategori',item.category],['Lokasi',item.location],['Jumlah stok',`${item.qty} ${item.unit}`],['Tersedia',`${available(item)} ${item.unit}`],['Kondisi',item.condition]]);
+    footer=edit('stock');
+  }
+  if (type==='allocation') {
+    body=details([['Acara',eventName(item.event)],['Jumlah',`${item.qty} ${label('stock',item.stock,'unit')}`],['Status',item.status]]);
+    footer=edit('allocation');
+  }
+  if (type==='task') {
+    body=details([['Acara',eventName(item.event)],['PIC',item.pic],['Tenggat',[formatDate(item.date),item.time].filter(Boolean).join(' · ')],['Status',item.done?'Selesai':'Terbuka']]);
+    footer=edit('task');
+  }
+  if (type==='rundown') {
+    body=details([['Acara',eventName(item.event)],['Waktu',`${item.time} WIB`],['Lokasi',item.place],['PIC',item.pic]]);
+    footer=edit('rundown');
+  }
+  if (type==='expense') {
+    body=details([['Acara',eventName(item.event)],['Nominal',rupiah(item.amount)],['Tanggal',formatDate(item.date)]]);
+    footer=edit('expense');
+  }
+  if (item.notes) body+=`<h3 style="margin-top:14px">Catatan</h3><p class="note" style="margin-top:5px">${enc(item.notes)}</p>`;
+  drawer(text,`<div class="editor-body">${body}</div>`,`<footer class="editor-foot">${footer}</footer>`);
+}
+
+function validate(type,values,old) {
+  if (type==='event'&&old) {
+    const partners = belongs(data.bookings,old.id).filter(b=>b.status==='Confirmed').map(b=>b.vendor);
+    if (values.status!=='Batal' && data.bookings.some(b=>b.event!==old.id && b.status==='Confirmed' && partners.includes(b.vendor) && label('events',b.event,'date')===values.date))
+      return 'Tanggal bentrok dengan jadwal vendor yang sudah dikonfirmasi.';
+    const scheduled = sum(belongs(data.terms,old.id).filter(t=>!t.booking),t=>t.amount);
+    if (scheduled>values.budget) return 'Nilai kontrak tidak boleh lebih kecil dari total termin klien.';
+  }
+  if (type==='booking') {
+    if (!find('vendors',values.vendor)) return 'Pilih vendor yang tersedia.';
+    if (old && bookingPayments(old).length && (old.event!==values.event || old.vendor!==values.vendor || values.status!=='Confirmed')) return 'Booking dengan termin harus tetap terkonfirmasi pada acara dan vendor yang sama.';
+    if (old && sum(bookingPayments(old),t=>t.amount)>values.cost) return 'Nilai booking tidak boleh lebih kecil dari total termin vendor.';
+    if (values.status!=='Batal'&&data.bookings.some(b=>b.id!==old?.id&&b.status!=='Batal'&&b.event===values.event&&b.vendor===values.vendor)) return 'Vendor ini sudah punya booking aktif di acara tersebut.';
+    const date = label('events',values.event,'date');
+    const conflict = data.bookings.find(b=>b.id!==old?.id&&b.vendor===values.vendor&&b.event!==values.event&&b.status==='Confirmed'&&label('events',b.event,'date')===date);
+    if (values.status==='Confirmed'&&conflict) return `Vendor sudah terkonfirmasi untuk ${eventName(conflict.event)} pada tanggal yang sama.`;
+  }
+  if (type==='stock'&&old&&values.qty<old.qty-available(old)) return 'Stok total lebih kecil dari jumlah yang masih dialokasikan.';
+  if (type==='allocation'&&values.status!=='Kembali') {
+    const stock = find('stock',values.stock);
+    if (!stock) return 'Pilih barang inventaris yang valid.';
+    const free = available(stock)+(old?.stock===stock.id&&old.status!=='Kembali'?old.qty:0);
+    if (values.qty>free) return `Stok ${stock.name} yang tersedia ${free} ${stock.unit}. Sesuaikan jumlah alokasi.`;
+  }
+  if (type==='income'||type==='vendorTerm') {
+    if (old&&paid(old)>values.amount) return 'Nominal termin tidak boleh lebih kecil dari pembayaran yang tercatat.';
+    if (old&&paid(old)>0&&(old.event!==values.event||old.booking!==values.booking)) return 'Termin yang sudah menerima pembayaran tidak dapat dipindahkan.';
+    const cap = values.booking?find('bookings',values.booking)?.cost:find('events',values.event)?.budget;
+    const used = sum(data.terms.filter(t=>t.id!==old?.id&&t.event===values.event&&t.booking===values.booking),t=>t.amount);
+    if (used+values.amount>cap) return `Pagu termin untuk kontrak ini tersisa ${rupiah(Math.max(0,cap-used))}.`;
+  }
+  return '';
+}
+
+function submitForm(event) {
+  const element = event.target;
+  if (!element.matches('form[data-type]')) return;
+  event.preventDefault();
+  const {type,id,edit} = element.dataset;
+  const [collection,title,fields] = formSpec(type);
+  const values = Object.fromEntries(new FormData(element));
+  const fail = message => { const error=element.querySelector('#form-error');error.textContent=message;error.hidden=false; };
+  for (const f of fields) {
+    if (f.type==='number') values[f.key]=Number(values[f.key]);
+    else values[f.key]=(values[f.key]||'').trim();
+    if (!f.optional&&f.type!=='number'&&!values[f.key]) return fail(`${f.title} wajib diisi.`);
+  }
+  if (type==='payment') {
+    const term=find('terms',id);
+    if (values.amount>balance(term)) return fail(`Nominal melebihi sisa tagihan ${rupiah(balance(term))}.`);
+    term.payments.push(values);
+    persist('Pembayaran tercatat.');
+    render();
+    detail('term',id);
+    return;
+  }
+  const old = edit==='true'?find(collection,id):null;
+  if (type==='income'||type==='vendorTerm') {
+    values.booking ||= '';
+    if (values.booking) values.event=find('bookings',values.booking).event;
+    values.payments=old?.payments||[];
+  }
+  if (type==='task') values.done=old?.done||false;
+  const issue = validate(type,values,old);
+  if (issue) return fail(issue);
+  const result = old?Object.assign(old,values):{id:globalThis.crypto?.randomUUID?.() || `item-${Date.now()}-${Math.random().toString(36).slice(2)}`,...values};
+  if (!old) data[collection].push(result);
+  if (type==='event'&&values.status!=='Batal') find('clients',values.client).status='Booked';
+  persist(`${title[0].toUpperCase()}${title.slice(1)} disimpan.`);
+  if (type==='event') navigate('event',result.id);
+  else if (!old && collection==='terms') {
+    render();
+    detail('term',result.id);
+  }
+  else if (!old && ['client','booking','vendor'].includes(type)) {
+    navigate(type==='client'?'clients':view.page==='event'?'event':'vendors',result.event,'vendors');
+    detail(type,result.id);
+  }
+  else { editor.close(); render(); }
+}
+
+function alerts() {
+  const due = data.terms.filter(t=>balance(t)>0&&remainingDays(t.date)<=14).sort(byDate);
+  const upcoming = data.tasks.filter(t=>!t.done&&remainingDays(t.date)<=14).sort(byDate);
+  const entries = [...due.map(t=>({date:t.date,html:openDetails('term',t.id,t.label),event:t.event,meta:rupiah(balance(t))})),...upcoming.map(t=>({date:t.date,html:openDetails('task',t.id,t.label),event:t.event,meta:t.pic}))].sort(byDate);
+  drawer('Pengingat',`<div class="editor-body">${entries.length?`<p class="small muted">Tenggat berikutnya dalam 14 hari, termasuk yang terlambat.</p><ul class="clean-list" style="margin-top:10px">${entries.map(e=>`<li><div><strong>${e.html}</strong>${subline(`${eventName(e.event)} · ${formatDate(e.date)}`)}</div><span class="small">${enc(e.meta)}</span></li>`).join('')}</ul>`:empty('Tidak ada tenggat terbuka dalam 14 hari.')}</div>`);
+}
+
+function exportFinance() {
+  const s = statistics(view.scope);
+  const escape = value => `"${String(value).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`;
+  const rows = [['Tipe','Acara','Keterangan','Tanggal','Nominal','Dibayar','Sisa'], ...[...s.receipts,...s.bills].sort(byDate).map(t=>[t.booking?'Tagihan vendor':'Tagihan klien',eventName(t.event),t.label,t.date,t.amount,paid(t),balance(t)]), ...s.expenses.map(x=>['Biaya operasional',eventName(x.event),x.name,x.date,x.amount,x.amount,0])];
+  const url = URL.createObjectURL(new Blob(['\uFEFF',rows.map(r=>r.map(escape).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const anchor = document.createElement('a');
+  anchor.href=url;
+  anchor.download='temuwaktu-keuangan.csv';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  notify('Rekap keuangan diekspor.');
+}
+
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-action]');
+  if (!button) return;
+  const [action,arg]=button.dataset.action.split(':');
+  const id=button.dataset.id||'';
+  const handlers = {
+    nav:()=>navigate(arg), event:()=>navigate('event',id), eventFinance:()=>navigate('event',id,'finance'), eventVendors:()=>navigate('event',id,'vendors'), tab:()=>navigate('event',view.event,arg),
+    form:()=>form(arg,id,button.dataset.edit==='true'), detail:()=>detail(arg,id), convertClient:()=>form('event','',false,id), dismiss:()=>editor.close(),
+    quick,more,about,payments,
+    day:()=>{view.day=Number(arg);render();},
+    flow:()=>{view.flow=arg;render();},
+    slide:()=>{view.slide=(view.slide+Number(arg)+activeEvents().length)%activeEvents().length;render();},
+    schedule:()=>{form('task');editor.querySelector('[name=date]').value=offsetDate(view.day);},
+    month:()=>{view.month=arg==='0'?0:view.month+Number(arg);render();const key=`month:${arg}`;document.querySelector(`[data-action="${key}"]`)?.focus();},
+    alerts, export:exportFinance
+  };
+  handlers[action]?.();
+});
+
+document.addEventListener('change',event=>{
+  const target=event.target;
+  if (target.dataset.filter) {
+    view[target.dataset.filter]=target.value;
+    render();
+    document.querySelector(`[data-filter="${target.dataset.filter}"]`)?.focus();
+  }
+  if (target.dataset.task) {
+    const task=find('tasks',target.dataset.task);
+    task.done=target.checked;
+    persist(task.done?'Tugas ditandai selesai.':'Tugas dibuka kembali.');
+    render();
+    document.querySelector(`[data-task="${task.id}"]`)?.focus();
+  }
+});
+
+document.addEventListener('input',event=>{
+  if (event.target.id!=='query') return;
+  const target=event.target;
+  const scrollY=window.scrollY;
+  view.query=target.value;
+  const content = document.querySelector('#content');
+  const fragment = document.createElement('template');
+  fragment.innerHTML=renderers[view.page]();
+  content.querySelectorAll('.table-panel').forEach((panel,index)=>{
+    const next=fragment.content.querySelectorAll('.table-panel')[index];
+    if (next) panel.replaceWith(next);
+  });
+  window.scrollTo(0,scrollY);
+});
+
+
+
+document.addEventListener('submit',submitForm);
+window.addEventListener('popstate',restoreRoute);
+window.addEventListener('hashchange',restoreRoute);
+restoreRoute();
+
+</script>
+</body>
+</html>
